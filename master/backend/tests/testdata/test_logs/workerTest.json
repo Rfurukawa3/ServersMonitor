@@ -1,0 +1,44 @@
+[
+  {
+    "timestamp": "2023-01-01T00:00:00+00:00",
+    "cpu_utilization": 10.0,
+    "memory": {
+      "total": 16000000000,
+      "used": 8000000000,
+      "percent": 50.0
+    },
+    "gpu": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "utilization": 92,
+        "memory": {
+          "total": 24000000000,
+          "used": 18000000000,
+          "percent": 75
+        }
+      }
+    ]
+  },
+  {
+    "timestamp": "2023-01-01T00:00:45+00:00",
+    "cpu_utilization": 20.0,
+    "memory": {
+      "total": 16000000000,
+      "used": 4000000000,
+      "percent": 25.0
+    },
+    "gpu": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "utilization": 85,
+        "memory": {
+          "total": 24000000000,
+          "used": 12000000000,
+          "percent": 50
+        }
+      }
+    ]
+  }
+]

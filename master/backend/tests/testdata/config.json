@@ -1,0 +1,10 @@
+{
+  "workers": [
+    {
+      "name": "workerTest",
+      "url": "http://workerTest:8125"
+    }
+  ],
+  "interval": 10,
+  "save_num": 100
+}

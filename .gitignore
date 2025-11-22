@@ -1,8 +1,6 @@
 # Created by https://www.toptal.com/developers/gitignore/api/python,react
 # Edit at https://www.toptal.com/developers/gitignore?templates=python,react
 
-walkthrough.md
-
 ### Python ###
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -191,3 +189,5 @@ thumb
 sketch
 
 # End of https://www.toptal.com/developers/gitignore/api/python,react
+
+walkthrough.md

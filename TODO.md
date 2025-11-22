@@ -13,15 +13,15 @@
 
 ## Phase2: Master Backend (Python + FastAPI)
 
-- [ ] Add dependencies (`fastapi`, `uvicorn`, `httpx`)
-- [ ] Implement `core/config.py` (Load `config.json` & Env vars)
-- [ ] Implement `services/storage.py` (Read/Write `logs/{worker}.json`)
-- [ ] Implement `services/polling.py` (Background task to fetch worker metrics)
-- [ ] Implement `api/endpoints/status.py` (`GET /api/status`, `/api/history`)
-- [ ] Implement `api/endpoints/config.py` (`GET /api/config`)
-- [ ] Setup `main.py` and API router
-- [ ] Implement Unit tests
-- [ ] Create `Dockerfile`
+- [x] Add dependencies (`fastapi`, `uvicorn`, `httpx`)
+- [x] Implement `core/config.py` (Load `config.json` & Env vars)
+- [x] Implement `services/storage.py` (Read/Write `logs/{worker}.json`)
+- [x] Implement `services/polling.py` (Background task to fetch worker metrics)
+- [x] Implement `api/endpoints/status.py` (`GET /api/status`, `/api/history`)
+- [x] Implement `api/endpoints/config.py` (`GET /api/config`)
+- [x] Setup `main.py` and API router
+- [x] Implement Unit tests
+- [x] Create `Dockerfile`
 
 ## Phase3: Master Frontend (React + Vite)
 
