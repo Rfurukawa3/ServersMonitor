@@ -1,0 +1,63 @@
+[project]
+name = "srvmntbackend"
+version = "0.1.0"
+authors = [
+    { name = "Rfurukawa3", email = "rfurukawa3@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+srvmntbackend = "srvmntbackend:main"
+
+[build-system]
+requires = ["uv_build>=0.9.11,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+exclude = [".venv", "tmp"]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "D203",  # one blank line before class
+    "D213",  # multi-line summary second line
+    "TD001", # invalid todo tag
+    "TD002", # missing todo author
+    "TD003", # missing todo link
+    "PD011", # pandas use of dot values
+    "ERA",   # commented-out-code
+    "FIX002",  # TODO comments
+    "COM812",  # trailing comma
+]
+unfixable = [
+    "F401", # unused import
+    "F841", # unused variable
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "S101",     # assert statements in tests are normal
+    "PLR2004",  # magic values in tests are acceptable
+    "SLF001",   # accessing private members in tests is normal
+    "INP001",   # implicit namespace packages in tests
+    "E712",     # allow equality comparisons with False in tests
+    "F401",     # allow unused imports in tests
+    "F841",     # allow unused variables in tests
+    "ANN2",     # allow no return type in tests
+    "PT011",    # Pytest raises too broad (acceptable for general exception testing)
+    "ARG002",   # allow Unused method argument
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.1",
+    "ruff>=0.14.6",
+]
