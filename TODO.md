@@ -2,14 +2,14 @@
 
 ## Phase1: Worker (Python + FastAPI)
 
-- [ ] Add dependencies (`fastapi`, `uvicorn`, `nvidia-ml-py`, `psutil`)
-- [ ] Implement `core/config.py` (Environment variables)
-- [ ] Implement `services/hardware.py` (Hardware info & metrics collection)
-- [ ] Implement `api/endpoints/info.py` (`GET /info`)
-- [ ] Implement `api/endpoints/metrics.py` (`GET /metrics`)
-- [ ] Setup `main.py` and API router
-- [ ] Implement Unit tests
-- [ ] Create `Dockerfile` and `docker-compose.yml`
+- [x] Add dependencies (`fastapi`, `uvicorn`, `nvidia-ml-py`, `psutil`)
+- [x] Implement `core/config.py` (Environment variables)
+- [x] Implement `services/hardware.py` (Hardware info & metrics collection)
+- [x] Implement `api/endpoints/info.py` (`GET /info`)
+- [x] Implement `api/endpoints/metrics.py` (`GET /metrics`)
+- [x] Setup `main.py` and API router
+- [x] Implement Unit tests
+- [x] Create `Dockerfile` and `docker-compose.yml`
 
 ## Phase2: Master Backend (Python + FastAPI)
 

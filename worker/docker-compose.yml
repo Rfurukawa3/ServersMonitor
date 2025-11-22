@@ -1,0 +1,14 @@
+services:
+  worker:
+    build: .
+    ports:
+      - "${SRVMNT_WORKER_PORT:-8125}:8125"
+    environment:
+      - SRVMNT_WORKER_PORT=8125
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
