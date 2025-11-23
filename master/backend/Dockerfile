@@ -6,7 +6,7 @@ WORKDIR /app
 COPY --from=ghcr.io/astral-sh/uv:0.9.11 /uv /bin/uv
 
 # Copy project files
-COPY pyproject.toml uv.lock .python-version ./
+COPY pyproject.toml uv.lock .python-version config.json ./
 COPY src ./src
 
 # Install dependencies

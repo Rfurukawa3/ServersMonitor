@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     """Application settings."""
 
     SRVMNT_BACKEND_PORT: int = 8025
-    CONFIG_FILE: Path = Path(os.getenv("SRVMNT_CONFIG_FILE", "../../config.json"))
+    CONFIG_FILE: Path = Path(os.getenv("SRVMNT_CONFIG_FILE", "config.json"))
 
     model_config = SettingsConfigDict(
         env_file=".env",

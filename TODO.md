@@ -25,16 +25,16 @@
 
 ## Phase3: Master Frontend (React + Vite)
 
-- [ ] Initialize Vite project (`npm create vite@latest`)
-- [ ] Install dependencies (`axios`, `recharts`, `lucide-react` etc.)
-- [ ] Setup Tailwind CSS (if used) or custom CSS
-- [ ] Implement `api/client.ts` (API wrapper)
-- [ ] Create `components/Sidebar.tsx` (Worker selection)
-- [ ] Create `components/WorkerCard.tsx` (Real-time status)
-- [ ] Create `components/MetricsChart.tsx` (Historical graphs)
-- [ ] Implement `App.tsx` (Layout & State management)
+- [x] Initialize Vite project (`npm create vite@latest`)
+- [x] Install dependencies (`axios`, `recharts`, `lucide-react` etc.)
+- [x] Setup Tailwind CSS (if used) or custom CSS
+- [x] Implement `api/client.ts` (API wrapper)
+- [x] Create `components/Sidebar.tsx` (Worker selection)
+- [x] Create `components/WorkerCard.tsx` (Real-time status)
+- [x] Create `components/MetricsChart.tsx` (Historical graphs)
+- [x] Implement `App.tsx` (Layout & State management)
 - [ ] Implement Unit tests
-- [ ] Create `Dockerfile`
+- [x] Create `Dockerfile`
 
 ## Phase4: Integration & Deployment
 
