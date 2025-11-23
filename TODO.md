@@ -33,7 +33,7 @@
 - [x] Create `components/WorkerCard.tsx` (Real-time status)
 - [x] Create `components/MetricsChart.tsx` (Historical graphs)
 - [x] Implement `App.tsx` (Layout & State management)
-- [ ] Implement Unit tests
+- [x] Implement Unit tests
 - [x] Create `Dockerfile`
 
 ## Phase4: Integration & Deployment
