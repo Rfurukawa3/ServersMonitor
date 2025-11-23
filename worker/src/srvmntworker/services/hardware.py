@@ -2,8 +2,10 @@
 
 import contextlib
 import datetime
-import platform
+import os
+from zoneinfo import ZoneInfo
 
+import cpuinfo
 import psutil
 import pynvml
 
@@ -29,7 +31,8 @@ class HardwareService:
 
     def get_system_info(self) -> SystemInfo:
         """Get system information."""
-        cpu_name = platform.processor()
+        cpu_info = cpuinfo.get_cpu_info()
+        cpu_name = cpu_info["brand_raw"]
         total_memory = psutil.virtual_memory().total
 
         gpu_names = []
@@ -85,8 +88,15 @@ class HardwareService:
                     )
                 )
 
+        tz_name = os.getenv("TZ", "Asia/Tokyo")
+        try:
+            tzinfo = ZoneInfo(tz_name)
+        except (ValueError, KeyError):
+            # Fallback to Asia/Tokyo if TZ is invalid
+            tzinfo = ZoneInfo("Asia/Tokyo")
+
         return SystemMetrics(
-            timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
+            timestamp=datetime.datetime.now(tzinfo).isoformat(timespec="seconds"),
             cpu_utilization=cpu_percent,
             memory=memory_info,
             gpu=gpu_infos,

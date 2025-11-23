@@ -19,4 +19,4 @@ ENV PATH="/app/.venv/bin:$PATH"
 EXPOSE 8125
 
 # Run application
-CMD ["fastapi", "run", "src/srvmntworker/main.py"]
+CMD ["python", "src/srvmntworker/main.py"]

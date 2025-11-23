@@ -1,10 +1,12 @@
 services:
   worker:
+    restart: unless-stopped
     build: .
     ports:
       - "${SRVMNT_WORKER_PORT:-8125}:8125"
     environment:
       - SRVMNT_WORKER_PORT=8125
+      - TZ=Asia/Tokyo
     deploy:
       resources:
         reservations:
