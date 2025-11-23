@@ -78,3 +78,14 @@ def test_get_history(client: TestClient) -> None:
     assert data[0]["history"][1]["timestamp"] == "2023-01-01T00:00:45+00:00"
     assert data[0]["history"][0]["cpu_utilization"] == 10.0
     assert data[0]["history"][1]["cpu_utilization"] == 20.0
+
+
+def test_get_history_specific_worker(client: TestClient) -> None:
+    """Test get history for specific worker."""
+    response = client.get("/api/history?worker_name=workerTest")
+    assert response.status_code == 200
+    data = response.json()
+    assert isinstance(data, list)
+    assert len(data) == 2
+    assert data[0]["timestamp"] == "2023-01-01T00:00:00+00:00"
+    assert data[0]["cpu_utilization"] == 10.0

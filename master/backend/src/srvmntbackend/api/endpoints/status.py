@@ -47,12 +47,16 @@ async def get_status() -> list[WorkerStatus]:
 
 
 @router.get("/history")
-async def get_history() -> list[WorkerHistory]:
-    """Get history for all workers."""
+async def get_history(worker_name: str | None = None) -> list[WorkerHistory] | list[dict]:
+    """Get history for all workers or a specific worker."""
     config = settings.load_config()
     storage = StorageService()
-    result = []
 
+    if worker_name:
+        # If worker_name is provided, return list of metrics directly
+        return await storage.get_history(worker_name)
+
+    result = []
     for worker in config.workers:
         history = await storage.get_history(worker.name)
         result.append(WorkerHistory(name=worker.name, history=history))
