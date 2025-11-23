@@ -1,0 +1,10 @@
+{
+  "workers": [
+    {
+      "name": "localhost",
+      "url": "http://localhost:8125"
+    }
+  ],
+  "interval": 30,
+  "save_num": 300000
+}

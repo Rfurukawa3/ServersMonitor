@@ -39,9 +39,9 @@ ServersMonitor/
 │   │   │   ├── services/       # Business logic (polling, data storage)
 │   │   │   └── schemas/        # API schemas
 │   │   ├── logs/               # JSON storage for metrics history
+│   │   ├── config.json         # Master configuration (workers list, interval)
 │   │   ├── pyproject.toml      # Python dependencies (uv)
 │   │   └── Dockerfile
-│   ├── config.json             # Master configuration (workers list, interval)
 │   ├── docker-compose.yml      # Orchestration for Master (Frontend + Backend)
 │   └── .env                    # Environment variables (Ports)
 ├── worker/
@@ -96,7 +96,7 @@ ServersMonitor/
 
 ## Data Models
 
-### Master Configuration (`master/config.json`)
+### Master Configuration (`master/backend/config.json`)
 
 ```json
 {

@@ -40,7 +40,7 @@ LAN 内に複数の GPU サーバーがある環境で、それぞれのサー�
 
 ### master
 
-- master/config.json に設定を記載する
+- master/backend/config.json に設定を記載する
   - workers: 監視対象の worker のリスト
   - interval: この秒数毎に worker の API を叩く
   - save_num: 保持する履歴数
@@ -65,8 +65,8 @@ LAN 内に複数の GPU サーバーがある環境で、それぞれのサー�
 
 ```bash
 cd master
-SRVMNT_FRONTEND_PORT=3025 > .env
-SRVMNT_BACKEND_PORT=8025 >> .env
+echo "SRVMNT_FRONTEND_PORT=3025" > .env
+echo "SRVMNT_BACKEND_PORT=8025" >> .env
 ```
 
 - 以下のコマンドで master を起動する
@@ -80,11 +80,11 @@ docker compose up -d
 以下作業は全ての監視対象サーバで実施する
 
 - 環境変数の設定
-  - worker/config.json と整合するように SRVMNT_WORKER_PORT を指定する
+  - master/backend/config.json と整合するように SRVMNT_WORKER_PORT を指定する
 
 ```bash
 cd worker
-SRVMNT_WORKER_PORT=8125 > .env
+echo "SRVMNT_WORKER_PORT=8125" > .env
 ```
 
 - 以下のコマンドで worker を起動する
@@ -112,7 +112,7 @@ docker compose up -d
   - CPU 使用率 (%), GPU 使用率 (%), RAM 使用率 (%), VRAM 使用率 (%) の 4 つのグラフが表示される
     - それぞれのグラフに表示対象になっている全てのサーバーの使用率の履歴が表示される
   - 表示期間を 1 時間、6 時間、12 時間、24 時間、7 日、30 日、90 日、全期間で選択可能
-    - ただし、master/config.json で設定されている save_num 以上の履歴は表示されない
+    - ただし、master/backend/config.json で設定されている save_num 以上の履歴は表示されない
 
 ## 開発規約
 
