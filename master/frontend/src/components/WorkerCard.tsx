@@ -56,12 +56,12 @@ export const WorkerCard: React.FC<WorkerCardProps> = ({ status }) => {
               <div className="flex items-center gap-2 mb-3 text-gray-300">
                 <Cpu className="w-4 h-4 text-blue-400" />
                 <span className="text-sm font-semibold">CPU</span>
-                {status.specs?.cpu && (
+                {metrics.cpu_name && (
                   <span
                     className="text-xs text-gray-500 ml-auto truncate max-w-[150px]"
-                    title={status.specs.cpu}
+                    title={metrics.cpu_name}
                   >
-                    {status.specs.cpu}
+                    {metrics.cpu_name}
                   </span>
                 )}
               </div>

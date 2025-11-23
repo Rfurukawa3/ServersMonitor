@@ -32,6 +32,7 @@ class SystemMetrics(BaseModel):
     """System metrics."""
 
     timestamp: str
+    cpu_name: str
     cpu_utilization: float
     memory: MemoryInfo
     gpu: list[GPUInfo]

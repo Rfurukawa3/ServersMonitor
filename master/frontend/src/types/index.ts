@@ -13,6 +13,7 @@ export interface GPUStats {
 
 export interface Metrics {
   timestamp: string;
+  cpu_name: string;
   cpu_utilization: number;
   memory: MemoryStats;
   gpu: GPUStats[];

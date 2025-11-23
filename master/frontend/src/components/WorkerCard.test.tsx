@@ -11,6 +11,7 @@ describe("WorkerCard", () => {
       status: "online",
       metrics: {
         timestamp: new Date().toISOString(),
+        cpu_name: "Intel Core i9",
         cpu_utilization: 50,
         memory: { total: 100, used: 50, percent: 50 },
         gpu: [],

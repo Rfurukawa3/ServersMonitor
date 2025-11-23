@@ -23,6 +23,8 @@ class HardwareService:
         except pynvml.NVMLError:
             self.has_gpu = False
 
+        self.cpu_name = cpuinfo.get_cpu_info()["brand_raw"]
+
     def __del__(self) -> None:
         """Clean up resources."""
         if self.has_gpu:
@@ -31,8 +33,7 @@ class HardwareService:
 
     def get_system_info(self) -> SystemInfo:
         """Get system information."""
-        cpu_info = cpuinfo.get_cpu_info()
-        cpu_name = cpu_info["brand_raw"]
+        cpu_name = self.cpu_name
         total_memory = psutil.virtual_memory().total
 
         gpu_names = []
@@ -97,6 +98,7 @@ class HardwareService:
 
         return SystemMetrics(
             timestamp=datetime.datetime.now(tzinfo).isoformat(timespec="seconds"),
+            cpu_name=self.cpu_name,
             cpu_utilization=cpu_percent,
             memory=memory_info,
             gpu=gpu_infos,

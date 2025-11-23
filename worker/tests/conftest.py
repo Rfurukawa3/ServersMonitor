@@ -32,6 +32,7 @@ def mock_hardware_service() -> Generator[MagicMock, None, None]:
     # Mock get_metrics
     mock_service.get_metrics.return_value = {
         "timestamp": "2023-01-01T00:00:00+00:00",
+        "cpu_name": "Mock CPU",
         "cpu_utilization": 50.0,
         "memory": {
             "total": 16000000000,
