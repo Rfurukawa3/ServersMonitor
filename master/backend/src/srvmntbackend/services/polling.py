@@ -47,5 +47,7 @@ class PollingService:
             metrics = response.json()
             await self.storage.save_metrics(worker.name, metrics)
             logger.debug("Successfully polled worker: %s", worker.name)
+        except httpx.HTTPError as e:
+            logger.warning("Could not connect to worker %s: %s", worker.name, e)
         except Exception:
             logger.exception("Failed to poll worker %s", worker.name)

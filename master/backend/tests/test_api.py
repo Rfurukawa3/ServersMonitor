@@ -1,6 +1,7 @@
 """API tests."""
 
 import os
+import time
 from pathlib import Path
 
 import pytest
@@ -35,8 +36,12 @@ def test_get_config(client: TestClient) -> None:
     assert data["save_num"] == 100
 
 
-def test_get_status(client: TestClient) -> None:
+def test_get_status(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     """Test get status endpoint."""
+    # Mock time.time to be close to the timestamp in test data (2023-01-01T00:00:45+00:00)
+    # 2023-01-01T00:00:45+00:00 is 1672531245
+    monkeypatch.setattr(time, "time", lambda: 1672531250.0)
+
     response = client.get("/api/status")
     assert response.status_code == 200
     data = response.json()

@@ -1,5 +1,8 @@
 """Status endpoints."""
 
+import time
+from datetime import datetime
+
 from fastapi import APIRouter
 
 from srvmntbackend.core.config import settings
@@ -20,9 +23,24 @@ async def get_status() -> list[WorkerStatus]:
         history = await storage.get_history(worker.name)
         if history:
             latest = history[-1]
-            # Simple check: if latest data is recent enough?
-            # For now just return latest data
-            result.append(WorkerStatus(name=worker.name, status="online", metrics=latest))
+
+            # Check if worker is offline
+            is_offline = False
+            current_time = time.time()
+
+            timestamp_str = latest.get("timestamp")
+
+            if timestamp_str:
+                # Parse ISO timestamp to unix timestamp
+                dt = datetime.fromisoformat(timestamp_str)
+                timestamp = dt.timestamp()
+
+                # If data is older than 2 intervals, consider offline
+                if current_time - timestamp > config.interval * 2:
+                    is_offline = True
+
+            status = "offline" if is_offline else "online"
+            result.append(WorkerStatus(name=worker.name, status=status, metrics=latest))
         else:
             result.append(WorkerStatus(name=worker.name, status="unknown", metrics=None))
     return result

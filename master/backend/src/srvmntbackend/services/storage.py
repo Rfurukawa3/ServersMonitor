@@ -39,7 +39,7 @@ class StorageService:
             history = history[-self.config.save_num :]
 
         async with aiofiles.open(file_path, mode="w") as f:
-            await f.write(json.dumps(history))
+            await f.write(json.dumps(history, indent=2, separators=(",", ":")))
 
     async def get_history(self, worker_name: str) -> list[dict]:
         """Get metrics history for a worker."""
