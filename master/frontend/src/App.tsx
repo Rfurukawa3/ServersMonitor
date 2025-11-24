@@ -249,12 +249,12 @@ function App() {
                   series={series.map((s) => ({ ...s, key: `${s.name}_ram` }))}
                 />
                 <MetricsChart
-                  title="GPU Utilization (Avg)"
+                  title="GPU Utilization"
                   data={chartData}
                   series={series.map((s) => ({ ...s, key: `${s.name}_gpu` }))}
                 />
                 <MetricsChart
-                  title="VRAM Usage (Avg)"
+                  title="VRAM Usage"
                   data={chartData}
                   series={series.map((s) => ({ ...s, key: `${s.name}_vram` }))}
                 />

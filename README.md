@@ -61,12 +61,10 @@ LAN 内に複数の GPU サーバーがある環境で、それぞれのサー�
 
 - 環境変数の設定
   - SRVMNT_FRONTEND_PORT: master/frontend のポート
-  - SRVMNT_BACKEND_PORT: master/backend のポート
 
 ```bash
 cd master
 echo "SRVMNT_FRONTEND_PORT=3025" > .env
-echo "SRVMNT_BACKEND_PORT=8025" >> .env
 ```
 
 - 以下のコマンドで master を起動する

@@ -38,5 +38,5 @@
 
 ## Phase4: Integration & Deployment
 
-- [ ] Create Master `docker-compose.yml` (Frontend + Backend)
-- [ ] Verify Master <-> Worker communication
+- [x] Create Master `docker-compose.yml` (Frontend + Backend)
+- [x] Verify Master <-> Worker communication

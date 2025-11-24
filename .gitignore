@@ -194,3 +194,4 @@ walkthrough.md
 .vscode/
 tmp/
 note.py
+docker-compose.override.yml

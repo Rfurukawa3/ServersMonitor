@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: ./backend
+    volumes:
+      - ./backend/logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "${SRVMNT_FRONTEND_PORT:-3025}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
