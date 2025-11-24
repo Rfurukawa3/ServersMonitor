@@ -6,13 +6,18 @@ interface SidebarProps {
   workers: WorkerConfig[];
   selectedWorkers: string[];
   onToggleWorker: (workerName: string) => void;
+  onToggleAll: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
   workers,
   selectedWorkers,
   onToggleWorker,
+  onToggleAll,
 }) => {
+  const allSelected =
+    workers.length > 0 && selectedWorkers.length === workers.length;
+
   return (
     <div className="w-64 bg-gray-900 text-white h-screen flex flex-col shadow-lg">
       <div className="p-4 border-b border-gray-800 flex items-center gap-2">
@@ -24,6 +29,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">
           Monitored Servers
         </h2>
+
+        <button
+          onClick={onToggleAll}
+          className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all duration-200 mb-2 ${
+            allSelected
+              ? "bg-blue-600/20 text-blue-400 hover:bg-blue-600/30"
+              : "text-gray-400 hover:bg-gray-800 hover:text-gray-200"
+          }`}
+        >
+          {allSelected ? (
+            <CheckSquare className="w-5 h-5" />
+          ) : (
+            <Square className="w-5 h-5" />
+          )}
+          <span className="font-medium">Select All</span>
+        </button>
 
         <div className="space-y-2">
           {workers.map((worker) => {

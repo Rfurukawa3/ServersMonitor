@@ -10,11 +10,15 @@ const ProgressBar: React.FC<{
   value: number;
   label: string;
   colorClass: string;
-}> = ({ value, label, colorClass }) => (
+  detail?: string;
+}> = ({ value, label, colorClass, detail }) => (
   <div className="mb-3">
     <div className="flex justify-between text-xs mb-1">
       <span className="text-gray-400">{label}</span>
-      <span className="font-mono text-gray-200">{value.toFixed(1)}%</span>
+      <div className="flex gap-2">
+        {detail && <span className="text-gray-500">{detail}</span>}
+        <span className="font-mono text-gray-200">{value.toFixed(1)}%</span>
+      </div>
     </div>
     <div className="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
       <div
@@ -58,7 +62,7 @@ export const WorkerCard: React.FC<WorkerCardProps> = ({ status }) => {
                 <span className="text-sm font-semibold">CPU</span>
                 {metrics.cpu_name && (
                   <span
-                    className="text-xs text-gray-500 ml-auto truncate max-w-[150px]"
+                    className="text-xs text-gray-500 ml-auto truncate max-w-[250px]"
                     title={metrics.cpu_name}
                   >
                     {metrics.cpu_name}
@@ -96,7 +100,7 @@ export const WorkerCard: React.FC<WorkerCardProps> = ({ status }) => {
                   <Activity className="w-4 h-4 text-green-400" />
                   <span className="text-sm font-semibold">GPU {gpu.index}</span>
                   <span
-                    className="text-xs text-gray-500 ml-auto truncate max-w-[150px]"
+                    className="text-xs text-gray-500 ml-auto truncate max-w-[250px]"
                     title={gpu.name}
                   >
                     {gpu.name}
@@ -111,6 +115,7 @@ export const WorkerCard: React.FC<WorkerCardProps> = ({ status }) => {
                   value={gpu.memory.percent}
                   label="VRAM"
                   colorClass="bg-green-400/70"
+                  detail={`${(gpu.memory.used / 1024 / 1024 / 1024).toFixed(1)} / ${(gpu.memory.total / 1024 / 1024 / 1024).toFixed(1)} GB`}
                 />
               </div>
             ))}

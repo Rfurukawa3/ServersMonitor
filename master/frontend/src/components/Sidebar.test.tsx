@@ -16,6 +16,7 @@ describe("Sidebar", () => {
         workers={mockWorkers}
         selectedWorkers={[]}
         onToggleWorker={() => {}}
+        onToggleAll={() => {}}
       />,
     );
     expect(screen.getByText("ServersMonitor")).toBeInTheDocument();
@@ -27,6 +28,7 @@ describe("Sidebar", () => {
         workers={mockWorkers}
         selectedWorkers={[]}
         onToggleWorker={() => {}}
+        onToggleAll={() => {}}
       />,
     );
     expect(screen.getByText("worker-1")).toBeInTheDocument();
@@ -39,6 +41,7 @@ describe("Sidebar", () => {
         workers={mockWorkers}
         selectedWorkers={["worker-1"]}
         onToggleWorker={() => {}}
+        onToggleAll={() => {}}
       />,
     );
 
@@ -62,6 +65,7 @@ describe("Sidebar", () => {
         workers={mockWorkers}
         selectedWorkers={[]}
         onToggleWorker={handleToggleWorker}
+        onToggleAll={() => {}}
       />,
     );
 
@@ -70,5 +74,20 @@ describe("Sidebar", () => {
 
     fireEvent.click(screen.getByText("worker-2"));
     expect(handleToggleWorker).toHaveBeenCalledWith("worker-2");
+  });
+
+  it("calls onToggleAll when Select All is clicked", () => {
+    const handleToggleAll = vi.fn();
+    render(
+      <Sidebar
+        workers={mockWorkers}
+        selectedWorkers={[]}
+        onToggleWorker={() => {}}
+        onToggleAll={handleToggleAll}
+      />,
+    );
+
+    fireEvent.click(screen.getByText("Select All"));
+    expect(handleToggleAll).toHaveBeenCalled();
   });
 });

@@ -101,6 +101,15 @@ function App() {
     );
   };
 
+  const toggleAllWorkers = () => {
+    if (!config) return;
+    if (selectedWorkers.length === config.workers.length) {
+      setSelectedWorkers([]);
+    } else {
+      setSelectedWorkers(config.workers.map((w) => w.name));
+    }
+  };
+
   // Prepare chart data
   const chartData = useMemo(() => {
     // 1. Collect all timestamps from selected workers
@@ -174,6 +183,7 @@ function App() {
         workers={config.workers}
         selectedWorkers={selectedWorkers}
         onToggleWorker={toggleWorker}
+        onToggleAll={toggleAllWorkers}
       />
 
       <div className="flex-1 flex flex-col overflow-hidden">
@@ -201,7 +211,7 @@ function App() {
 
         {/* Main Content */}
         <main className="flex-1 overflow-y-auto p-8 scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent">
-          <div className="max-w-7xl mx-auto space-y-8">
+          <div className="w-full space-y-8">
             {/* Status Cards */}
             <section>
               <h3 className="text-lg font-medium text-gray-400 mb-4 uppercase tracking-wider">
