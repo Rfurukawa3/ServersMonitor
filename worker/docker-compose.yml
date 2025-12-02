@@ -8,6 +8,9 @@ services:
     environment:
       - SRVMNT_WORKER_PORT=8125
       - TZ=Asia/Tokyo
+      - GPU_NUM=${GPU_NUM}
+    labels:
+      - autohealworker=true
     deploy:
       resources:
         reservations:
@@ -15,3 +18,20 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python", "src/srvmntworker/healthcheck.py"]
+      interval: 97s
+      timeout: 3s
+      retries: 2
+      start_period: 10s
+
+  autoheal:
+    image: willfarrell/autoheal
+    container_name: servers-monitor-autoheal
+    restart: unless-stopped
+    environment:
+      - AUTOHEAL_CONTAINER_LABEL=autohealworker
+      - AUTOHEAL_START_PERIOD=10
+      - AUTOHEAL_INTERVAL=37
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock

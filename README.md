@@ -79,10 +79,13 @@ docker compose up -d
 
 - 環境変数の設定
   - master/backend/config.json と整合するように SRVMNT_WORKER_PORT を指定する
+  - GPU_NUM に GPU の数を指定する
+    - 情報を取得できた GPU の数が GPU_NUM より少ない場合、コンテナが再起動される
 
 ```bash
 cd worker
 echo "SRVMNT_WORKER_PORT=8125" > .env
+echo "GPU_NUM=1" >> .env
 ```
 
 - 以下のコマンドで worker を起動する

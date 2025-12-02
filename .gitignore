@@ -195,3 +195,4 @@ walkthrough.md
 tmp/
 note.py
 docker-compose.override.yml
+.agent/
