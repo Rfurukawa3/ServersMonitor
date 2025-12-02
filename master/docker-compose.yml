@@ -1,5 +1,6 @@
 services:
   backend:
+    container_name: servers-monitor-backend
     build: ./backend
     volumes:
       - ./backend/logs:/app/logs
@@ -8,6 +9,7 @@ services:
     restart: unless-stopped
 
   frontend:
+    container_name: servers-monitor-frontend
     build: ./frontend
     ports:
       - "${SRVMNT_FRONTEND_PORT:-3025}:80"

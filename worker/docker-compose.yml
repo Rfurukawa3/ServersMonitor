@@ -1,5 +1,6 @@
 services:
   worker:
+    container_name: servers-monitor-worker
     restart: unless-stopped
     build: .
     ports:
