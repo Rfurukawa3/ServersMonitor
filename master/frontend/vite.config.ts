@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "/ServersMonitor/",
   plugins: [react()],
   build: {
     rollupOptions: {
@@ -17,6 +18,11 @@ export default defineConfig({
   },
   server: {
     proxy: {
+      "/ServersMonitor/api": {
+        target: "http://localhost:8025",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/ServersMonitor\/api/, "/api"),
+      },
       "/api": {
         target: "http://localhost:8025",
         changeOrigin: true,

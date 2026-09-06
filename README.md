@@ -73,6 +73,9 @@ echo "SRVMNT_FRONTEND_PORT=3025" > .env
 docker compose up -d
 ```
 
+- 起動後、ブラウザから `http://{IPアドレス}:{SRVMNT_FRONTEND_PORT}/ServersMonitor` にアクセスします（`http://{IPアドレス}:{SRVMNT_FRONTEND_PORT}/` にアクセスした場合は自動でリダイレクトされます）。
+
+
 ### worker
 
 以下作業は全ての監視対象サーバで実施する

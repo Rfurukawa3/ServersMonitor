@@ -64,6 +64,7 @@ ServersMonitor/
 ### Master Frontend
 
 - **Tech Stack**: TypeScript, React, Vite, Recharts (for graphs).
+- **Base URL**: `/ServersMonitor/` (e.g. `http://{IP}:{SRVMNT_FRONTEND_PORT}/ServersMonitor/`)
 - **Responsibilities**:
   - Display a sidebar with a list of monitored workers.
   - Allow filtering of visible workers via checkboxes.
