@@ -7,8 +7,10 @@ LAN 内に複数の GPU サーバーがある環境で、それぞれのサー�
 - master: web アプリを稼働するサーバ
   - frontend: Typescript + React + Vite
     - backend が保持する情報をユーザーに表示する
-  - backend: Python + FastAPI
+    - Nginx でバックエンドの API / MCP エンドポイントへリバースプロキシする
+  - backend: Python + FastAPI + FastMCP
     - 一定間隔毎に worker の API を叩き、情報を取得・保持する
+    - MCP (Model Context Protocol) の Streamable HTTP トランスポートで AI エージェント向けツールを提供する
 - worker: 監視対象の GPU サーバ
   - Python + FastAPI
     - 情報取得用の API を提供する
@@ -95,6 +97,37 @@ echo "GPU_NUM=1" >> .env
 
 ```bash
 docker compose up -d
+```
+
+## MCP (Model Context Protocol) 対応
+
+ServersMonitor は MCP の Streamable HTTP トランスポートに対応しており、AI エージェント（Claude Desktop、Cline など）からサーバー監視情報にアクセスできます。
+
+### エンドポイント
+
+```
+http://{IPアドレス}:{SRVMNT_FRONTEND_PORT}/ServersMonitor/mcp
+```
+
+### 提供ツール
+
+| ツール名 | 説明 |
+| --- | --- |
+| `list_servers` | 監視対象サーバーの一覧（サーバー名・URL）を取得 |
+| `get_servers_status` | サーバーの最新ステータス（オンライン/オフライン判定、最新メトリクス）を取得。`server_name` でサーバー指定が可能 |
+| `get_server_history` | 特定サーバーのメトリクス履歴を取得。`metrics` で `cpu`, `memory`, `gpu`, `vram` の絞り込み、`limit`・`since`・`until` で件数・期間絞り込みが可能 |
+| `get_servers_history` | 全サーバーのメトリクス履歴を一括取得。`metrics` で `cpu`, `memory`, `gpu`, `vram` の絞り込み、`limit`・`since`・`until` で件数・期間絞り込みが可能 |
+
+### MCP クライアントの設定例
+
+```json
+{
+  "mcpServers": {
+    "servers-monitor": {
+      "url": "http://{IPアドレス}:{SRVMNT_FRONTEND_PORT}/ServersMonitor/mcp"
+    }
+  }
+}
 ```
 
 ## 画面

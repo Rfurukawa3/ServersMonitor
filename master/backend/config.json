@@ -2,7 +2,7 @@
   "workers": [
     {
       "name": "localhost",
-      "url": "http://localhost:8125"
+      "url": "http://host.docker.internal:8125"
     }
   ],
   "interval": 60,

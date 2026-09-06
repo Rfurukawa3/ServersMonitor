@@ -8,6 +8,7 @@ requires-python = ">=3.12"
 dependencies = [
     "aiofiles>=25.1.0",
     "fastapi>=0.121.3",
+    "fastmcp>=2.0.0",
     "httpx>=0.28.1",
     "pydantic-settings>=2.12.0",
     "uvicorn>=0.38.0",
@@ -57,6 +58,7 @@ unfixable = [
     "ANN2",     # allow no return type in tests
     "PT011",    # Pytest raises too broad (acceptable for general exception testing)
     "ARG002",   # allow Unused method argument
+    "D102",     # allow missing docstrings in test methods
 ]
 
 [tool.ruff.lint.pydocstyle]
@@ -64,6 +66,8 @@ convention = "google"
 
 [dependency-groups]
 dev = [
+    "anyio>=4.11.0",
     "pytest>=9.0.1",
+    "pytest-anyio>=0.0.0",
     "ruff>=0.14.6",
 ]

@@ -1,5 +1,6 @@
 """API tests."""
 
+import json
 import os
 import time
 from pathlib import Path
@@ -8,6 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from srvmntbackend.core.config import settings
+from srvmntbackend.main import app
 
 
 @pytest.fixture(autouse=True)
@@ -89,3 +91,35 @@ def test_get_history_specific_worker(client: TestClient) -> None:
     assert len(data) == 2
     assert data[0]["timestamp"] == "2023-01-01T00:00:00+00:00"
     assert data[0]["cpu_utilization"] == 10.0
+
+
+def test_mcp_initialize() -> None:
+    """Test MCP endpoint initialization."""
+    with TestClient(app) as test_client:
+        response = test_client.post(
+            "/mcp",
+            headers={
+                "Content-Type": "application/json",
+                "Accept": "application/json, text/event-stream",
+            },
+            json={
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "initialize",
+                "params": {
+                    "protocolVersion": "2025-03-26",
+                    "capabilities": {},
+                    "clientInfo": {"name": "test-client", "version": "1.0.0"},
+                },
+            },
+        )
+        assert response.status_code == 200
+        # Streamable HTTP returns SSE lines
+        data_line = next(line for line in response.text.splitlines() if line.startswith("data: "))
+        data = json.loads(data_line.removeprefix("data: "))
+        assert data["jsonrpc"] == "2.0"
+        assert data["id"] == 1
+        assert "result" in data
+        assert data["result"]["serverInfo"]["name"] == "ServersMonitor"
+
+
